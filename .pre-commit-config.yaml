@@ -24,6 +24,12 @@ repos:
         language: system
         pass_filenames: false
         types_or: [python, yaml]
+      - id: ast-grep-test
+        name: ast-grep test
+        entry: uv run ast-grep test --skip-snapshot-tests
+        language: system
+        pass_filenames: false
+        files: ^(\.ast-grep/|sgconfig\.yml$)
       - id: nonna
         name: nonna
         entry: nonna check --staged

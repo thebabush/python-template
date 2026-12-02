@@ -1,6 +1,8 @@
 # python-template
 
-Python project template: uv, ruff, ty, pytest, ast-grep, pre-commit, nonna.
+Python project template: uv, ruff, ty, pytest, ast-grep, pre-commit, nonna, rrr.
+
+`ty` fails on warnings too. `.rrr` opts the project into automatic rrr reviews.
 
 ## Use
 
@@ -23,6 +25,7 @@ uv run ruff format .
 uv run ruff check .
 uv run ty check
 uv run ast-grep scan
+uv run ast-grep test --skip-snapshot-tests
 uv run pytest
 ```
 
@@ -31,6 +34,9 @@ every commit.
 
 ## ast-grep
 
-For project invariants ruff and ty cannot express; see `sgconfig.yml`. Ships with no rules.
-Once you add a rule with tests, add `uv run ast-grep test` to CI (it fails when there are no
-tests).
+For project invariants ruff and ty cannot express; see `sgconfig.yml`. Rules live in
+`.ast-grep/rules/`, tests in `.ast-grep/rule-tests/` (`uv run ast-grep test --skip-snapshot-tests`).
+Shipped rules:
+
+- `no-blanket-ty-ignore`: `# ty: ignore` must name the rule (ruff's `PGH003` only covers `# type: ignore`).
+- `no-bare-container-annotation`: no unparameterized `dict` / `list` / `set` / `tuple` / ... in annotations.

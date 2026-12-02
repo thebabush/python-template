@@ -30,7 +30,11 @@ src = ['src', 'tests']
 quote-style = 'single'
 
 [tool.ruff.lint]
-select = ['E', 'F', 'W', 'I', 'UP', 'B', 'ANN']
+select = ['E', 'F', 'W', 'I', 'UP', 'B', 'ANN', 'PGH', 'RUF100']
 
 [tool.pytest.ini_options]
 testpaths = ['tests']
+
+[tool.ty.terminal]
+# Warnings (e.g. an unused `# ty: ignore[...]`) fail the check too.
+error-on-warning = true
