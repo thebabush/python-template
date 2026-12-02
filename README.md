@@ -1,6 +1,6 @@
 # python-template
 
-Python project template: uv, ruff, ty, pytest, nonna.
+Python project template: uv, ruff, ty, pytest, ast-grep, pre-commit, nonna.
 
 ## Use
 
@@ -14,7 +14,7 @@ Python project template: uv, ruff, ty, pytest, nonna.
    uv lock
    ```
 
-3. `uv sync`
+3. `uv sync && uv run pre-commit install`
 
 ## Checks
 
@@ -22,5 +22,15 @@ Python project template: uv, ruff, ty, pytest, nonna.
 uv run ruff format .
 uv run ruff check .
 uv run ty check
+uv run ast-grep scan
 uv run pytest
 ```
+
+`uv run pre-commit install` runs the same checks (minus pytest, plus `nonna check --staged`) on
+every commit.
+
+## ast-grep
+
+For project invariants ruff and ty cannot express; see `sgconfig.yml`. Ships with no rules.
+Once you add a rule with tests, add `uv run ast-grep test` to CI (it fails when there are no
+tests).
